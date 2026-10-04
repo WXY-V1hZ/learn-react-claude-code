@@ -1,0 +1,14 @@
+.app {
+  display: grid;
+  grid-template-columns: 276px 1fr;
+  height: 100%;
+  background: var(--bg-app);
+}
+
+.sidebar {
+  border-right: 1px solid var(--border);
+}
+
+.main {
+  background: var(--bg-panel);
+}

@@ -1,3 +1,10 @@
+import "./App.css";
+
 export default function App() {
-  return <h1>test</h1>;
+  return (
+    <div className="app">
+      <aside className="sidebar" />
+      <main className="main" />
+    </div>
+  );
 }
