@@ -14,7 +14,17 @@ export default function Tabs() {
         aria-pressed={tab === "New"}
         onClick={() => setTab("New")}
       >
-        <span className="tab-new-icon">
+        <span
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            width: 16,
+            height: 16,
+            borderRadius: "50%",
+            backgroundColor: "var(--surface-active)",
+          }}
+        >
           <Plus size={15} strokeWidth={1.2} />
         </span>
         New
@@ -37,7 +47,11 @@ export default function Tabs() {
         <Briefcase size={16} strokeWidth={1.2} />
         Customize
       </button>
-      <button type="button" className="tab tab-more">
+      <button
+        type="button"
+        className="tab"
+        style={{ color: "var(--text-muted)" }}
+      >
         <ChevronDown size={16} strokeWidth={1.2} />
         More
       </button>

@@ -7,6 +7,7 @@
   background: var(--surface-active);
   border-radius: 8px;
 }
+
 /* 滑块 */
 .slider {
   position: absolute;
@@ -19,15 +20,18 @@
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
   transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
+
 .mode-selector[data-mode="code"] .slider {
   transform: translateX(calc(100% + 2px)); /* 移一个滑块宽 + gap */
 }
+
 /* 适配减弱动效开关 */
 @media (prefers-reduced-motion: reduce) {
   .slider {
     transition: none;
   }
 }
+
 .mode {
   position: relative;
   z-index: 1;
@@ -44,9 +48,11 @@
   font-size: 16px;
   cursor: pointer;
 }
+
 .mode[aria-pressed="true"] {
   color: var(--text);
 }
+
 .mode:hover {
   color: var(--text);
 }

@@ -19,6 +19,7 @@ export default function Sidebar() {
         <ModeSelector />
         <Tabs />
       </div>
+      <div className="sidebar-content"></div>
     </div>
   );
 }
