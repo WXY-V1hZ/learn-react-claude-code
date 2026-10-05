@@ -1,8 +1,13 @@
 :root {
   --bg-app: #fbfbf9; /* 侧栏底色 */
   --bg-panel: #fcfcfb; /* 主区底色 */
-  --bg-hover: #ececea;
-  --border: #e5e5e4;
-  --text-muted: #6b6b69;
-  --text: #1f1f1f;
+
+  --ctl-bg: #eceae8; /* 控件底色 */
+  --ctl-hover-bg: #f0efec; /* 鼠标悬停控件底色 */
+
+  --icon-hover-bg: #efefed; /* 鼠标悬停图标底色 */
+
+  --text-normal: #52514e; /* 非强调文字颜色 */
+  --text-muted: #898781; /* 失效文字颜色 */
+  --text: #0b0b0b; /* 正常文字颜色 */
 }

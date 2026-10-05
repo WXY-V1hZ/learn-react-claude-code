@@ -7,7 +7,7 @@
 
 .sidebar {
   position: relative;
-  border-right: 1px solid var(--border);
+  border-right: 1px solid #e5e5e4;
 }
 
 /* 骑在分割线上，左右各 3px，比 1px 的线好抓 */

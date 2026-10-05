@@ -1,6 +1,17 @@
 import "./Sidebar.css";
 
-import { ArrowLeft, ArrowRight, Menu, PanelLeft, Code, ListChecks } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Menu,
+  PanelLeft,
+  Code,
+  ListChecks,
+  Plus,
+  Clock,
+  Briefcase,
+  ChevronDown,
+} from "lucide-react";
 import { useState } from "react";
 
 import IconButton from "./IconButton";
@@ -26,7 +37,7 @@ export default function Sidebar() {
             aria-pressed={mode === "cowork"}
             onClick={() => setMode("cowork")}
           >
-            <ListChecks size={14} strokeWidth={1.5} />
+            <ListChecks size={16} strokeWidth={2} />
             Cowork
           </button>
           <button
@@ -35,8 +46,31 @@ export default function Sidebar() {
             aria-pressed={mode === "code"}
             onClick={() => setMode("code")}
           >
-            <Code size={14} strokeWidth={1.5} />
+            <Code size={16} strokeWidth={2} />
             Code
+          </button>
+        </div>
+        <div className="sidebar-ctls">
+          <button type="button" className="sidebar-ctls-btn">
+            <span className="new-btn-icon">
+              <Plus size={15} strokeWidth={1.2} />
+            </span>
+            New
+          </button>
+          <button type="button" className="sidebar-ctls-btn">
+            <Clock size={16} strokeWidth={1.2} />
+            Routines
+          </button>
+          <button type="button" className="sidebar-ctls-btn">
+            <Briefcase size={16} strokeWidth={1.2} />
+            Customize
+          </button>
+          <button
+            type="button"
+            className="sidebar-ctls-btn sidebar-ctls-more-btn"
+          >
+            <ChevronDown size={16} strokeWidth={1.2} />
+            More
           </button>
         </div>
       </div>
