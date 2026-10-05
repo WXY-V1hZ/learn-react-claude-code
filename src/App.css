@@ -5,7 +5,7 @@
   background: var(--bg-app);
 }
 
-.sidebar {
+.resizable-sidebar {
   position: relative;
   border-right: 1px solid #e5e5e4;
 }

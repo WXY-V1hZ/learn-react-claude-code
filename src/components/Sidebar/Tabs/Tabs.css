@@ -1,0 +1,42 @@
+/*  控件 */
+.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text-normal);
+  font-size: 16px;
+  cursor: pointer;
+  background: transparent;
+}
+.tab:hover {
+  background: var(--surface-hover);
+}
+.tab:hover {
+  background: var(--surface-hover);
+  color: var(--text-normal);
+}
+.tab[aria-pressed="true"] {
+  background: var(--surface-active);
+  color: var(--text);
+}
+.tab-more {
+  color: var(--text-muted);
+}
+.tab-new-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--surface-active);
+}

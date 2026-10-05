@@ -11,7 +11,7 @@ export default function App() {
   return (
     // 列宽来自 state，所以写在内联样式里覆盖 CSS
     <div className="app" style={{ gridTemplateColumns: `${width}px 1fr` }}>
-      <aside className="sidebar">
+      <aside className="resizable-sidebar">
         <Sidebar />
         <div
           className="resizer"
@@ -25,7 +25,7 @@ export default function App() {
           }}
         />
       </aside>
-      <main className="main" />
+      <main className="main"></main>
     </div>
   );
 }
