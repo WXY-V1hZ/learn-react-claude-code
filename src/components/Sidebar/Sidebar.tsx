@@ -4,10 +4,12 @@ import { ArrowLeft, ArrowRight, Menu, PanelLeft } from "lucide-react";
 
 import NavButton from "./NavButton/NavButton";
 import ModeSelector from "./ModeSelector/ModeSelector";
-import Tabs from "./Tabs/Tabs";
+import Tabs, { NewTab, type Tab } from "./Tabs/Tabs";
 import Scopes from "./Scopes/Scopes";
+import { useState } from "react";
 
 export default function Sidebar() {
+  const [tab, setTab] = useState<Tab | null>(null);
   return (
     <div className="sidebar">
       <div className="sidebar-top">
@@ -18,9 +20,10 @@ export default function Sidebar() {
           <NavButton icon={ArrowRight} aria-label="前进" />
         </div>
         <ModeSelector />
-        <Tabs />
+        <NewTab tab={tab} onSelect={setTab} />
       </div>
       <div className="sidebar-content">
+        <Tabs tab={tab} onSelect={setTab} />
         <Scopes />
       </div>
     </div>

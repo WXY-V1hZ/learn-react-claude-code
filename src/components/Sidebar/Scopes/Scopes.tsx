@@ -1,35 +1,92 @@
-import { Plus } from "lucide-react";
-import "./Scopes.css";
+import { ChevronDown, ChevronRight, Plus } from "lucide-react";
+import { useState } from "react";
 
-const SCOPES = [
-  "VIS",
-  "my-react-app",
-  "claude-test",
-  "origincloud-user-backend",
-  "ADHA-helper",
-  "AutoVideo",
-  "lada",
-  "resume",
-  "Typedown",
+import "./Scopes.css";
+import Sessions, { type SessionData } from "./Sessions/Sessions";
+
+type ScopeData = {
+  name: string;
+  sessions: SessionData[];
+};
+
+type ScopeProps = {
+  name: string;
+  sessions: SessionData[];
+  isOpen: boolean;
+  onToggle: () => void;
+};
+
+const SCOPES: ScopeData[] = [
+  {
+    name: "VIS",
+    sessions: [
+      { title: "General coding session", status: "archived" },
+      { title: "Browser control capability", status: "archived" },
+    ],
+  },
+  {
+    name: "my-react-app",
+    sessions: [
+      { title: "当前项目概览", status: "active" },
+      { title: "侧边栏完善步骤", status: "archived" },
+      { title: "复刻页面侧边栏完善", status: "archived" },
+      { title: "Test session", status: "archived" },
+    ],
+  },
+  { name: "claude-test", sessions: [] },
+  { name: "origincloud-user-backend", sessions: [] },
+  { name: "ADHA-helper", sessions: [] },
+  { name: "AutoVideo", sessions: [] },
+  { name: "lada", sessions: [] },
+  { name: "resume", sessions: [] },
+  { name: "Typedown", sessions: [] },
 ];
 
 export default function Scopes() {
+  const [open, setOpen] = useState<string[]>([]);
+
+  const toggle = (name: string) =>
+    setOpen((prev) =>
+      prev.includes(name) ? prev.filter((n) => n !== name) : [...prev, name],
+    );
+
   return (
     <div className="scopes">
-      {SCOPES.map((name) => (
-        <div key={name} className="scope">
-          <button type="button" className="scope-btn">
-            {name}
-          </button>
-          <button
-            type="button"
-            className="scope-action"
-            aria-label={`在 ${name} 中新建会话`}
-          >
-            <Plus size={16} strokeWidth={1.5} />
-          </button>
-        </div>
+      {SCOPES.map(({ name, sessions }) => (
+        <Scope
+          key={name}
+          name={name}
+          sessions={sessions}
+          isOpen={open.includes(name)}
+          onToggle={() => toggle(name)}
+        />
       ))}
+    </div>
+  );
+}
+
+function Scope({ name, sessions, isOpen, onToggle }: ScopeProps) {
+  return (
+    <div className="scope">
+      <div className="scope-header">
+        <button type="button" className="scope-header-btn" onClick={onToggle}>
+          {name}
+          {isOpen ? (
+            <ChevronDown size={14} strokeWidth={2} />
+          ) : (
+            <ChevronRight size={14} strokeWidth={2} />
+          )}
+        </button>
+        <button
+          type="button"
+          className="scope-header-action"
+          aria-label={`在 ${name} 中新建会话`}
+        >
+          <Plus size={16} strokeWidth={1.5} />
+        </button>
+      </div>
+
+      {isOpen && <Sessions sessions={sessions} />}
     </div>
   );
 }

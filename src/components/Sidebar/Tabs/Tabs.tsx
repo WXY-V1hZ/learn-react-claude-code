@@ -1,39 +1,48 @@
 import { Plus, Clock, Briefcase, ChevronDown } from "lucide-react";
-import { useState } from "react";
 
 import "./Tabs.css";
 
-type Tab = "New" | "Routines" | "Customize";
-export default function Tabs() {
-  const [tab, setTab] = useState<Tab | null>(null);
+export type Tab = "New" | "Routines" | "Customize";
+
+type Props = {
+  tab: Tab | null;
+  onSelect: (tab: Tab) => void;
+};
+
+export function NewTab({ tab, onSelect }: Props) {
+  return (
+    <button
+      type="button"
+      className="tab"
+      aria-pressed={tab === "New"}
+      onClick={() => onSelect("New")}
+    >
+      <span
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "center",
+          width: 16,
+          height: 16,
+          borderRadius: "50%",
+          backgroundColor: "var(--surface-active)",
+        }}
+      >
+        <Plus size={15} strokeWidth={1.2} />
+      </span>
+      New
+    </button>
+  );
+}
+
+export default function Tabs({ tab, onSelect }: Props) {
   return (
     <div className="tabs">
       <button
         type="button"
         className="tab"
-        aria-pressed={tab === "New"}
-        onClick={() => setTab("New")}
-      >
-        <span
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: 16,
-            height: 16,
-            borderRadius: "50%",
-            backgroundColor: "var(--surface-active)",
-          }}
-        >
-          <Plus size={15} strokeWidth={1.2} />
-        </span>
-        New
-      </button>
-      <button
-        type="button"
-        className="tab"
         aria-pressed={tab === "Routines"}
-        onClick={() => setTab("Routines")}
+        onClick={() => onSelect("Routines")}
       >
         <Clock size={16} strokeWidth={1.2} />
         Routines
@@ -42,7 +51,7 @@ export default function Tabs() {
         type="button"
         className="tab"
         aria-pressed={tab === "Customize"}
-        onClick={() => setTab("Customize")}
+        onClick={() => onSelect("Customize")}
       >
         <Briefcase size={16} strokeWidth={1.2} />
         Customize

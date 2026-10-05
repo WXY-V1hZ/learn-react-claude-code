@@ -1,0 +1,54 @@
+/* 行容器：只管底色和圆角 */
+.session {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  border-radius: 8px;
+}
+
+.session:hover {
+  background: var(--surface-hover);
+}
+
+/* 图标槽：圆环 8px、归档 12px，宽度不同；固定槽宽 + 居中，标题左边缘才对齐 */
+.session-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+}
+
+/* 行内主按钮：图标 + 标题，占满剩余宽度 */
+.session-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.session-action {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-right: 2px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.session-action:hover {
+  background: var(--surface-active);
+  color: var(--text);
+}

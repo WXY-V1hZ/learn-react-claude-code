@@ -4,7 +4,7 @@
   padding: 0 8px;
 }
 
-.scope {
+.scope-header {
   display: flex;
   align-items: center;
   height: 30px;
@@ -13,7 +13,7 @@
 }
 
 /* 行内主按钮：占满剩余宽度，把动作按钮挤到最右 */
-.scope-btn {
+.scope-header-btn {
   flex: 1;
   display: flex;
   align-items: center;
@@ -24,14 +24,15 @@
   color: var(--text-muted);
   font-size: 14px;
   cursor: pointer;
+  gap: 3px;
 }
 
-.scope-btn:hover {
+.scope-header-btn:hover {
   color: var(--text-normal);
 }
 
 /* 右侧动作按钮 */
-.scope-action {
+.scope-header-action {
   flex: none;
   display: grid;
   place-items: center;
@@ -45,7 +46,7 @@
   cursor: pointer;
 }
 
-.scope-action:hover {
+.scope-header-action:hover {
   background: var(--surface-active);
   color: var(--text);
 }
