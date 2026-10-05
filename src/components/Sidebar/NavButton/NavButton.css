@@ -1,4 +1,4 @@
-.icon-btn {
+.nav-btn {
   width: 28px;
   height: 28px;
   display: grid;
@@ -10,6 +10,6 @@
   cursor: pointer;
 }
 
-.icon-btn:hover {
+.nav-btn:hover {
   background: var(--surface-hover);
 }

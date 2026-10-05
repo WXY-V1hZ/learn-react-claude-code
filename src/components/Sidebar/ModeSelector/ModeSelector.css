@@ -1,0 +1,52 @@
+.mode-selector {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  margin-top: 6px;
+  background: var(--surface-active);
+  border-radius: 8px;
+}
+/* 滑块 */
+.slider {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  bottom: 2px;
+  width: calc(50% - 3px); /* 一半减去间隙 */
+  border-radius: 6px;
+  background: var(--bg-panel);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mode-selector[data-mode="code"] .slider {
+  transform: translateX(calc(100% + 2px)); /* 移一个滑块宽 + gap */
+}
+/* 适配减弱动效开关 */
+@media (prefers-reduced-motion: reduce) {
+  .slider {
+    transition: none;
+  }
+}
+.mode {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 26px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 16px;
+  cursor: pointer;
+}
+.mode[aria-pressed="true"] {
+  color: var(--text);
+}
+.mode:hover {
+  color: var(--text);
+}
