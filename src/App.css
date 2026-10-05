@@ -1,14 +1,28 @@
 .app {
   display: grid;
-  grid-template-columns: 276px 1fr;
+  /* grid-template-columns 由 App.tsx 内联给出：宽度是可拖的 state */
   height: 100%;
   background: var(--bg-app);
 }
 
 .sidebar {
+  position: relative;
   border-right: 1px solid var(--border);
 }
 
+/* 骑在分割线上，左右各 3px，比 1px 的线好抓 */
+.resizer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: -3px;
+  width: 6px;
+  cursor: col-resize;
+}
+
 .main {
+  display: flex;
+  flex-direction: column;
   background: var(--bg-panel);
+  min-width: 0; /* 不加的话，内容太长会把网格列顶宽，拖拽就失灵了 */
 }

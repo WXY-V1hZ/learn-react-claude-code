@@ -1,0 +1,19 @@
+.sidebar-pane {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 头尾固定，中间吃掉剩余高度 */
+.sidebar-top {
+  padding: 8px;
+}
+.sidebar-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 8px;
+}
+.sidebar-foot {
+  padding: 8px;
+}
