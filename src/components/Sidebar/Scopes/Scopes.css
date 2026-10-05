@@ -1,7 +1,9 @@
 .scopes {
   display: flex;
   flex-direction: column;
-  padding: 0 8px;
+  padding: 8px;
+  gap: 8px;
+  margin-top: 12px;
 }
 
 .scope-header {
@@ -57,6 +59,10 @@
 .scope-header-action:hover {
   background: var(--surface-active);
   color: var(--text);
+}
+
+.scope-header-action-other:hover {
+  background: var(--surface-hover);
 }
 
 /* 折叠容器：0fr ↔ 1fr，两端都有数值，所以能过渡 */

@@ -1,4 +1,4 @@
-import { ChevronRight, Plus } from "lucide-react";
+import { ChevronRight, Plus, Search, SlidersVertical } from "lucide-react";
 import { useState } from "react";
 
 import "./Scopes.css";
@@ -100,7 +100,7 @@ export default function Scopes({ selected, onSelect }: ScopesProps) {
 
   return (
     <div className="scopes">
-      {SCOPES.map(({ name, sessions }) => (
+      {SCOPES.map(({ name, sessions }, index) => (
         <div key={name} className="scope">
           <div className="scope-header">
             <button
@@ -123,8 +123,25 @@ export default function Scopes({ selected, onSelect }: ScopesProps) {
             >
               <Plus size={16} strokeWidth={1.5} />
             </button>
+            {index === 0 && (
+              <>
+                <button
+                  type="button"
+                  className="scope-header-action scope-header-action-other"
+                  aria-label="搜索"
+                >
+                  <Search size={16} strokeWidth={1.5} />
+                </button>
+                <button
+                  type="button"
+                  className="scope-header-action scope-header-action-other"
+                  aria-label="过滤"
+                >
+                  <SlidersVertical size={16} strokeWidth={1.5} />
+                </button>
+              </>
+            )}
           </div>
-
           <div className="scope-sessions" data-open={open.includes(name)}>
             <Sessions
               sessions={sessions}

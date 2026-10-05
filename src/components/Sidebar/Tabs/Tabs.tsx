@@ -22,8 +22,9 @@ export function NewTab({ tab, onSelect }: Props) {
           display: "inline-flex",
           alignItems: "center",
           justifyContent: "center",
-          width: 16,
-          height: 16,
+          width: 20,
+          height: 20,
+          margin: "0 -2px",
           borderRadius: "50%",
           backgroundColor: "var(--surface-active)",
         }}
