@@ -25,7 +25,52 @@ const SCOPES: ScopeData[] = [
     ],
   },
   {
-    name: "my-react-app",
+    name: "my-react-app1",
+    sessions: [
+      { title: "当前项目概览", status: "active" },
+      { title: "侧边栏完善步骤", status: "archived" },
+      { title: "复刻页面侧边栏完善", status: "archived" },
+      { title: "Test session", status: "archived" },
+    ],
+  },
+  {
+    name: "my-react-app2",
+    sessions: [
+      { title: "当前项目概览", status: "active" },
+      { title: "侧边栏完善步骤", status: "archived" },
+      { title: "复刻页面侧边栏完善", status: "archived" },
+      { title: "Test session", status: "archived" },
+    ],
+  },
+  {
+    name: "my-react-app3",
+    sessions: [
+      { title: "当前项目概览", status: "active" },
+      { title: "侧边栏完善步骤", status: "archived" },
+      { title: "复刻页面侧边栏完善", status: "archived" },
+      { title: "Test session", status: "archived" },
+    ],
+  },
+  {
+    name: "my-react-app4",
+    sessions: [
+      { title: "当前项目概览", status: "active" },
+      { title: "侧边栏完善步骤", status: "archived" },
+      { title: "复刻页面侧边栏完善", status: "archived" },
+      { title: "Test session", status: "archived" },
+    ],
+  },
+  {
+    name: "my-react-app5",
+    sessions: [
+      { title: "当前项目概览", status: "active" },
+      { title: "侧边栏完善步骤", status: "archived" },
+      { title: "复刻页面侧边栏完善", status: "archived" },
+      { title: "Test session", status: "archived" },
+    ],
+  },
+  {
+    name: "my-react-app6",
     sessions: [
       { title: "当前项目概览", status: "active" },
       { title: "侧边栏完善步骤", status: "archived" },
