@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Menu, PanelLeft } from "lucide-react";
 import NavButton from "./NavButton/NavButton";
 import ModeSelector from "./ModeSelector/ModeSelector";
 import Tabs from "./Tabs/Tabs";
+import Scopes from "./Scopes/Scopes";
 
 export default function Sidebar() {
   return (
@@ -19,7 +20,9 @@ export default function Sidebar() {
         <ModeSelector />
         <Tabs />
       </div>
-      <div className="sidebar-content"></div>
+      <div className="sidebar-content">
+        <Scopes />
+      </div>
     </div>
   );
 }

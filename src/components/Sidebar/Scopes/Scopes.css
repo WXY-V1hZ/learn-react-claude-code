@@ -1,0 +1,51 @@
+.scopes {
+  display: flex;
+  flex-direction: column;
+  padding: 0 8px;
+}
+
+.scope {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+/* 行内主按钮：占满剩余宽度，把动作按钮挤到最右 */
+.scope-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.scope-btn:hover {
+  color: var(--text-normal);
+}
+
+/* 右侧动作按钮 */
+.scope-action {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-right: 2px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-normal);
+  cursor: pointer;
+}
+
+.scope-action:hover {
+  background: var(--surface-active);
+  color: var(--text);
+}
