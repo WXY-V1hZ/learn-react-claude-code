@@ -19,13 +19,13 @@
 }
 
 /* Cowork/Code */
-.segmented {
+.mode-selector {
   position: relative;
   display: flex;
   gap: 2px;
   padding: 2px;
   margin-top: 6px;
-  background: var(--ctl-bg);
+  background: var(--surface-active);
   border-radius: 8px;
 }
 /* 滑块 */
@@ -40,7 +40,7 @@
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
   transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.segmented[data-mode="code"] .slider {
+.mode-selector[data-mode="code"] .slider {
   transform: translateX(calc(100% + 2px)); /* 移一个滑块宽 + gap */
 }
 /* 适配减弱动效开关 */
@@ -49,10 +49,10 @@
     transition: none;
   }
 }
-.seg {
+.mode {
   position: relative;
   z-index: 1;
-  flex: 1; /* 两个按钮等宽，不用手算百分比 */
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -65,10 +65,10 @@
   font-size: 16px;
   cursor: pointer;
 }
-.seg[aria-pressed="true"] {
+.mode[aria-pressed="true"] {
   color: var(--text);
 }
-.seg:hover {
+.mode:hover {
   color: var(--text);
 }
 
@@ -76,7 +76,7 @@
   display: flex;
   flex-direction: column;
 }
-.sidebar-ctls-btn {
+.sidebar-btn {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -89,19 +89,27 @@
   cursor: pointer;
   background: transparent;
 }
-.new-btn-icon {
+.sidebar-btn-new-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background-color: var(--ctl-hover-bg);
+  background-color: var(--surface-hover);
 }
-.sidebar-ctls-btn:hover {
-  background: var(--ctl-hover-bg);
+.sidebar-btn:hover {
+  background: var(--surface-hover);
 }
-.sidebar-ctls-more-btn {
+.sidebar-btn:active {
+  color: var(--text);
+  background: var(--surface-active);
+}
+.sidebar-btn[aria-current="true"] {
+  color: var(--text);
+  background: var(--surface-active);
+}
+.sidebar-btn-more {
   color: var(--text-muted);
 }
 

@@ -29,11 +29,11 @@ export default function Sidebar() {
           <IconButton icon={ArrowLeft} aria-label="后退" />
           <IconButton icon={ArrowRight} aria-label="前进" />
         </div>
-        <div className="segmented" data-mode={mode}>
+        <div className="mode-selector" data-mode={mode}>
           <span className="slider" />
           <button
             type="button"
-            className="seg"
+            className="mode"
             aria-pressed={mode === "cowork"}
             onClick={() => setMode("cowork")}
           >
@@ -42,7 +42,7 @@ export default function Sidebar() {
           </button>
           <button
             type="button"
-            className="seg"
+            className="mode"
             aria-pressed={mode === "code"}
             onClick={() => setMode("code")}
           >
@@ -51,24 +51,21 @@ export default function Sidebar() {
           </button>
         </div>
         <div className="sidebar-ctls">
-          <button type="button" className="sidebar-ctls-btn">
-            <span className="new-btn-icon">
+          <button type="button" className="sidebar-btn">
+            <span className="sidebar-btn-new-icon">
               <Plus size={15} strokeWidth={1.2} />
             </span>
             New
           </button>
-          <button type="button" className="sidebar-ctls-btn">
+          <button type="button" className="sidebar-btn">
             <Clock size={16} strokeWidth={1.2} />
             Routines
           </button>
-          <button type="button" className="sidebar-ctls-btn">
+          <button type="button" className="sidebar-btn">
             <Briefcase size={16} strokeWidth={1.2} />
             Customize
           </button>
-          <button
-            type="button"
-            className="sidebar-ctls-btn sidebar-ctls-more-btn"
-          >
+          <button type="button" className="sidebar-btn sidebar-btn-more">
             <ChevronDown size={16} strokeWidth={1.2} />
             More
           </button>

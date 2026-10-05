@@ -2,12 +2,12 @@
   --bg-app: #fbfbf9; /* 侧栏底色 */
   --bg-panel: #fcfcfb; /* 主区底色 */
 
-  --ctl-bg: #eceae8; /* 控件底色 */
-  --ctl-hover-bg: #f0efec; /* 鼠标悬停控件底色 */
+  /* 交互表面：按下比悬停深一档 */
+  --surface-hover: #f0efec; /* 悬停 */
+  --surface-active: #eceae8; /* 按下；分段轨道也用它 */
 
-  --icon-hover-bg: #efefed; /* 鼠标悬停图标底色 */
-
-  --text-normal: #52514e; /* 非强调文字颜色 */
-  --text-muted: #898781; /* 失效文字颜色 */
-  --text: #0b0b0b; /* 正常文字颜色 */
+  /* 文字：越往下越弱 */
+  --text: #0b0b0b; /* 强调、选中 */
+  --text-normal: #52514e; /* 常规 */
+  --text-muted: #898781; /* 弱化 */
 }
