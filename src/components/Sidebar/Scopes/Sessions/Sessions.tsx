@@ -9,32 +9,40 @@ export type SessionData = {
   status: SessionStatus;
 };
 
-export default function Sessions({ sessions }: { sessions: SessionData[] }) {
+type SessionsProps = {
+  sessions: SessionData[];
+  selected: string | null;
+  onSelect: (title: string) => void;
+};
+
+export default function Sessions({
+  sessions,
+  selected,
+  onSelect,
+}: SessionsProps) {
   return (
     <div className="sessions">
       {sessions.map(({ title, status }) => (
-        <Session key={title} title={title} status={status} />
+        <div key={title} className="session" aria-current={selected === title}>
+          <button
+            type="button"
+            className="session-btn"
+            onClick={() => onSelect(title)}
+          >
+            <span className="session-icon">
+              {status === "active" ? (
+                <Circle size={8} strokeWidth={2.5} />
+              ) : (
+                <Archive size={12} strokeWidth={1.5} />
+              )}
+            </span>
+            {title}
+          </button>
+          <button type="button" className="session-action" aria-label="更多">
+            <EllipsisVertical size={14} strokeWidth={1.5} />
+          </button>
+        </div>
       ))}
-    </div>
-  );
-}
-
-function Session({ title, status }: SessionData) {
-  return (
-    <div className="session">
-      <button type="button" className="session-btn">
-        <span className="session-icon">
-          {status === "active" ? (
-            <Circle size={8} strokeWidth={2.5} />
-          ) : (
-            <Archive size={12} strokeWidth={1.5} />
-          )}
-        </span>
-        {title}
-      </button>
-      <button type="button" className="session-action" aria-label="更多">
-        <EllipsisVertical size={15} strokeWidth={1.5} />
-      </button>
     </div>
   );
 }

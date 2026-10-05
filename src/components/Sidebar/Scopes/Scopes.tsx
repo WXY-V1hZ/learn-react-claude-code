@@ -9,13 +9,6 @@ type ScopeData = {
   sessions: SessionData[];
 };
 
-type ScopeProps = {
-  name: string;
-  sessions: SessionData[];
-  isOpen: boolean;
-  onToggle: () => void;
-};
-
 const SCOPES: ScopeData[] = [
   {
     name: "VIS",
@@ -87,7 +80,17 @@ const SCOPES: ScopeData[] = [
   { name: "Typedown", sessions: [] },
 ];
 
-export default function Scopes() {
+export type SelectedSession = {
+  scope: string;
+  title: string;
+};
+
+type ScopesProps = {
+  selected: SelectedSession | null;
+  onSelect: (scope: string, title: string) => void;
+};
+
+export default function Scopes({ selected, onSelect }: ScopesProps) {
   const [open, setOpen] = useState<string[]>([]);
 
   const toggle = (name: string) =>
@@ -98,43 +101,39 @@ export default function Scopes() {
   return (
     <div className="scopes">
       {SCOPES.map(({ name, sessions }) => (
-        <Scope
-          key={name}
-          name={name}
-          sessions={sessions}
-          isOpen={open.includes(name)}
-          onToggle={() => toggle(name)}
-        />
+        <div key={name} className="scope">
+          <div className="scope-header">
+            <button
+              type="button"
+              className="scope-header-btn"
+              onClick={() => toggle(name)}
+              aria-expanded={open.includes(name)}
+            >
+              {name}
+              <ChevronRight
+                size={14}
+                strokeWidth={2}
+                className="scope-chevron"
+              />
+            </button>
+            <button
+              type="button"
+              className="scope-header-action"
+              aria-label={`在 ${name} 中新建会话`}
+            >
+              <Plus size={16} strokeWidth={1.5} />
+            </button>
+          </div>
+
+          <div className="scope-sessions" data-open={open.includes(name)}>
+            <Sessions
+              sessions={sessions}
+              selected={selected?.scope === name ? selected.title : null}
+              onSelect={(title) => onSelect(name, title)}
+            />
+          </div>
+        </div>
       ))}
-    </div>
-  );
-}
-
-function Scope({ name, sessions, isOpen, onToggle }: ScopeProps) {
-  return (
-    <div className="scope">
-      <div className="scope-header">
-        <button
-          type="button"
-          className="scope-header-btn"
-          onClick={onToggle}
-          aria-expanded={isOpen}
-        >
-          {name}
-          <ChevronRight size={14} strokeWidth={2} className="scope-chevron" />
-        </button>
-        <button
-          type="button"
-          className="scope-header-action"
-          aria-label={`在 ${name} 中新建会话`}
-        >
-          <Plus size={16} strokeWidth={1.5} />
-        </button>
-      </div>
-
-      <div className="scope-sessions" data-open={isOpen}>
-        <Sessions sessions={sessions} />
-      </div>
     </div>
   );
 }

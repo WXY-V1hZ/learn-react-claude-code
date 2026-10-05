@@ -5,11 +5,19 @@ import { ArrowLeft, ArrowRight, Menu, PanelLeft } from "lucide-react";
 import NavButton from "./NavButton/NavButton";
 import ModeSelector from "./ModeSelector/ModeSelector";
 import Tabs, { NewTab, type Tab } from "./Tabs/Tabs";
-import Scopes from "./Scopes/Scopes";
 import { useState } from "react";
+import Scopes from "./Scopes/Scopes";
+
+type Selection =
+  | { kind: "tab"; id: Tab }
+  | { kind: "session"; scope: string; title: string };
 
 export default function Sidebar() {
-  const [tab, setTab] = useState<Tab | null>(null);
+  const [selection, setSelection] = useState<Selection | null>(null);
+  const tab = selection?.kind === "tab" ? selection.id : null;
+  const session = selection?.kind === "session" ? selection : null;
+  const selectTab = (id: Tab) => setSelection({ kind: "tab", id });
+
   return (
     <div className="sidebar">
       <div className="sidebar-top">
@@ -20,11 +28,16 @@ export default function Sidebar() {
           <NavButton icon={ArrowRight} aria-label="前进" />
         </div>
         <ModeSelector />
-        <NewTab tab={tab} onSelect={setTab} />
+        <NewTab tab={tab} onSelect={selectTab} />
       </div>
       <div className="sidebar-content">
-        <Tabs tab={tab} onSelect={setTab} />
-        <Scopes />
+        <Tabs tab={tab} onSelect={selectTab} />
+        <Scopes
+          selected={session}
+          onSelect={(scope, title) =>
+            setSelection({ kind: "session", scope, title })
+          }
+        />
       </div>
     </div>
   );

@@ -5,6 +5,7 @@
   /* 交互表面：按下比悬停深一档 */
   --surface-hover: #f0efec; /* 悬停 */
   --surface-active: #eceae8; /* 按下；分段轨道也用它 */
+  --surface-overlay: rgba(0, 0, 0, 0.05); /* 叠层 */
 
   /* 文字：越往下越弱 */
   --text: #0b0b0b; /* 强调、选中 */

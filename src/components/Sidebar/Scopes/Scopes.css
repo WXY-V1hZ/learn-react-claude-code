@@ -63,7 +63,7 @@
 .scope-sessions {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.2s ease;
+  transition: grid-template-rows 0.15s ease;
 }
 
 .scope-sessions[data-open="true"] {
