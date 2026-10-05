@@ -1,6 +1,6 @@
 import { useState } from "react";
 import "./App.css";
-import Sidebar from "./components/Sidebar";
+import Sidebar from "./components/Sidebar/Sidebar";
 
 const MIN_W = 200;
 const MAX_W = 420;

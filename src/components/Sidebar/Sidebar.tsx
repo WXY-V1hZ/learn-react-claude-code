@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 
-import IconButton from "./IconButton";
+import IconButton from "./IconButton/IconButton";
 
 type Mode = "cowork" | "code";
 
