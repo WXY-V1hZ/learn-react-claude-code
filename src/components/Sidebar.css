@@ -4,10 +4,14 @@
   flex-direction: column;
 }
 
-/* 头尾固定，中间吃掉剩余高度 */
 .sidebar-top {
-  padding: 8px;
+  padding: 8px 8px 4px;
 }
+.nav-row {
+  display: flex;
+  gap: 4px;
+}
+
 .sidebar-scroll {
   flex: 1;
   min-height: 0;
