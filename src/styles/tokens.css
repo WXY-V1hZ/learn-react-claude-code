@@ -1,7 +1,8 @@
 :root {
   --bg-app: #fbfbf9; /* 侧栏底色 */
   --bg-panel: #fcfcfb; /* 主区底色 */
+  --bg-hover: #ececea;
   --border: #e5e5e4;
   --text-muted: #6b6b69;
-  --bg-hover: #ececea;
+  --text: #1f1f1f;
 }

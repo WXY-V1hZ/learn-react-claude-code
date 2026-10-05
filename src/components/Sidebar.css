@@ -5,11 +5,65 @@
 }
 
 .sidebar-top {
-  padding: 8px 8px 4px;
+  padding: 8px;
 }
 .nav-row {
   display: flex;
   gap: 4px;
+}
+
+/* Cowork/Code */
+.segmented {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  margin-top: 14px;
+  background: #eceae8;
+  border-radius: 8px;
+}
+/* 滑块 */
+.slider {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  bottom: 2px;
+  width: calc(50% - 3px); /* 一半减去间隙 */
+  border-radius: 6px;
+  background: var(--bg-panel);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.segmented[data-mode="code"] .slider {
+  transform: translateX(calc(100% + 2px)); /* 移一个滑块宽 + gap */
+}
+/* 适配减弱动效开关 */
+@media (prefers-reduced-motion: reduce) {
+  .slider {
+    transition: none;
+  }
+}
+.seg {
+  position: relative;
+  z-index: 1;
+  flex: 1; /* 两个按钮等宽，不用手算百分比 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 16px;
+  cursor: pointer;
+}
+.seg[aria-pressed="true"] {
+  color: var(--text);
+}
+.seg:hover {
+  color: var(--text);
 }
 
 .sidebar-scroll {
