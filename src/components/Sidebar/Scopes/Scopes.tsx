@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronRight, Plus } from "lucide-react";
+import { ChevronRight, Plus } from "lucide-react";
 import { useState } from "react";
 
 import "./Scopes.css";
@@ -114,13 +114,14 @@ function Scope({ name, sessions, isOpen, onToggle }: ScopeProps) {
   return (
     <div className="scope">
       <div className="scope-header">
-        <button type="button" className="scope-header-btn" onClick={onToggle}>
+        <button
+          type="button"
+          className="scope-header-btn"
+          onClick={onToggle}
+          aria-expanded={isOpen}
+        >
           {name}
-          {isOpen ? (
-            <ChevronDown size={14} strokeWidth={2} />
-          ) : (
-            <ChevronRight size={14} strokeWidth={2} />
-          )}
+          <ChevronRight size={14} strokeWidth={2} className="scope-chevron" />
         </button>
         <button
           type="button"
@@ -131,7 +132,9 @@ function Scope({ name, sessions, isOpen, onToggle }: ScopeProps) {
         </button>
       </div>
 
-      {isOpen && <Sessions sessions={sessions} />}
+      <div className="scope-sessions" data-open={isOpen}>
+        <Sessions sessions={sessions} />
+      </div>
     </div>
   );
 }

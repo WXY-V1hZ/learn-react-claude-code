@@ -31,6 +31,14 @@
   color: var(--text-normal);
 }
 
+.scope-header-btn[aria-expanded="true"] .scope-chevron {
+  transform: rotate(90deg);
+}
+
+.scope-chevron {
+  transition: transform 0.15s ease;
+}
+
 /* 右侧动作按钮 */
 .scope-header-action {
   flex: none;
@@ -49,4 +57,21 @@
 .scope-header-action:hover {
   background: var(--surface-active);
   color: var(--text);
+}
+
+/* 折叠容器：0fr ↔ 1fr，两端都有数值，所以能过渡 */
+.scope-sessions {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.2s ease;
+}
+
+.scope-sessions[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+/* 唯一的子项。被压扁时把溢出裁掉 */
+.scope-sessions .sessions {
+  overflow: hidden;
+  min-height: 0;
 }
