@@ -36,7 +36,7 @@ export default function Sessions({
                 <Archive size={12} strokeWidth={1.5} />
               )}
             </span>
-            {title}
+            <span className="session-title">{title}</span>
           </button>
           <button type="button" className="session-action" aria-label="更多">
             <EllipsisVertical size={14} strokeWidth={1.5} />

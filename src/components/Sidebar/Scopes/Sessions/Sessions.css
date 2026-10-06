@@ -19,6 +19,22 @@
   color: var(--text-primary);
 }
 
+/* 行内主按钮：图标 + 标题，占满剩余宽度 */
+.session-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  padding: 0 0 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--text-tertiary);
+  font-size: 14px;
+  cursor: pointer;
+  min-width: 0;
+}
+
 /* 图标槽：圆环 8px、归档 12px，宽度不同；固定槽宽 + 居中，标题左边缘才对齐 */
 .session-icon {
   flex: none;
@@ -28,24 +44,23 @@
   height: 16px;
 }
 
-/* 行内主按钮：图标 + 标题，占满剩余宽度 */
-.session-btn {
+.session-title {
   flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 100%;
-  padding: 0 10px;
-  border: 0;
-  background: transparent;
-  color: var(--text-tertiary);
-  font-size: 14px;
-  cursor: pointer;
+  text-align: left;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 calc(100% - 28px),
+    transparent
+  );
 }
 
 .session-action {
   flex: none;
-  display: grid;
+  display: none;
   place-items: center;
   width: 26px;
   height: 26px;
@@ -53,8 +68,13 @@
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: var(--text-tertiary);
+  color: transparent;
   cursor: pointer;
+}
+
+.session:hover .session-action {
+  display: grid;
+  color: var(--text-tertiary);
 }
 
 .session-action:hover {

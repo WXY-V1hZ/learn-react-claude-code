@@ -91,12 +91,19 @@ type ScopesProps = {
 };
 
 export default function Scopes({ selected, onSelect }: ScopesProps) {
-  const [open, setOpen] = useState<string[]>([]);
+  const [opens, setOpens] = useState<Set<string>>(new Set());
 
-  const toggle = (name: string) =>
-    setOpen((prev) =>
-      prev.includes(name) ? prev.filter((n) => n !== name) : [...prev, name],
-    );
+  const toggle = (name: string) => {
+    setOpens((oldOpens) => {
+      const newOpens = new Set(oldOpens);
+      if (newOpens.has(name)) {
+        newOpens.delete(name);
+      } else {
+        newOpens.add(name);
+      }
+      return newOpens;
+    });
+  };
 
   return (
     <div className="scopes">
@@ -107,9 +114,9 @@ export default function Scopes({ selected, onSelect }: ScopesProps) {
               type="button"
               className="scope-header-btn"
               onClick={() => toggle(name)}
-              aria-expanded={open.includes(name)}
+              aria-expanded={opens.has(name)}
             >
-              {name}
+              <span className="scope-header-name">{name}</span>
               <ChevronRight
                 size={14}
                 strokeWidth={2}
@@ -142,7 +149,7 @@ export default function Scopes({ selected, onSelect }: ScopesProps) {
               </>
             )}
           </div>
-          <div className="scope-sessions" data-open={open.includes(name)}>
+          <div className="scope-sessions" data-open={opens.has(name)}>
             <Sessions
               sessions={sessions}
               selected={selected?.scope === name ? selected.title : null}
