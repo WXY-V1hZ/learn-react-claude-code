@@ -13,22 +13,22 @@
   padding: 0 10px;
   border: 0;
   border-radius: 8px;
-  color: var(--text-normal);
+  color: var(--text-secondary);
   font-size: 16px;
   cursor: pointer;
   background: transparent;
 }
 
 .tab:hover {
-  background: var(--surface-hover);
+  background: var(--surface-secondary);
 }
 
 .tab:hover {
-  background: var(--surface-hover);
-  color: var(--text-normal);
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
 }
 
 .tab[aria-pressed="true"] {
-  background: var(--surface-active);
+  background: var(--surface-primary);
   color: var(--text);
 }

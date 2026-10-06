@@ -11,5 +11,5 @@
 }
 
 .nav-btn:hover {
-  background: var(--surface-hover);
+  background: var(--surface-secondary);
 }

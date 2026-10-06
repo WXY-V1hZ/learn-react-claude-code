@@ -23,14 +23,14 @@
   padding: 0 10px;
   border: 0;
   background: transparent;
-  color: var(--text-muted);
+  color: var(--text-tertiary);
   font-size: 14px;
   cursor: pointer;
   gap: 3px;
 }
 
 .scope-header-btn:hover {
-  color: var(--text-normal);
+  color: var(--text-secondary);
 }
 
 .scope-header-btn[aria-expanded="true"] .scope-chevron {
@@ -52,17 +52,17 @@
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: var(--text-normal);
+  color: var(--text-secondary);
   cursor: pointer;
 }
 
 .scope-header-action:hover {
-  background: var(--surface-active);
+  background: var(--surface-primary);
   color: var(--text);
 }
 
 .scope-header-action-other:hover {
-  background: var(--surface-hover);
+  background: var(--surface-secondary);
 }
 
 /* 折叠容器：0fr ↔ 1fr，两端都有数值，所以能过渡 */

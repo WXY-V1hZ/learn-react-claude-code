@@ -7,13 +7,14 @@
 }
 
 .session:hover {
-  background: var(--surface-hover);
+  background: var(--surface-secondary);
 }
 
 /* 写在 :hover 之后，权重相同则后者胜：悬停已选中的那条不会顶掉高亮 */
 .session[aria-current="true"] {
-  background: var(--surface-active);
+  background: var(--surface-primary);
 }
+
 .session[aria-current="true"] .session-btn {
   color: var(--text);
 }
@@ -37,7 +38,7 @@
   padding: 0 10px;
   border: 0;
   background: transparent;
-  color: var(--text-muted);
+  color: var(--text-tertiary);
   font-size: 14px;
   cursor: pointer;
 }
@@ -52,7 +53,7 @@
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: var(--text-muted);
+  color: var(--text-tertiary);
   cursor: pointer;
 }
 

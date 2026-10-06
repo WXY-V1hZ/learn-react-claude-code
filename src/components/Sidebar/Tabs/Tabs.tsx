@@ -26,7 +26,7 @@ export function NewTab({ tab, onSelect }: Props) {
           height: 20,
           margin: "0 -2px",
           borderRadius: "50%",
-          backgroundColor: "var(--surface-active)",
+          backgroundColor: "var(--surface-primary)",
         }}
       >
         <Plus size={15} strokeWidth={1.2} />
@@ -60,7 +60,7 @@ export default function Tabs({ tab, onSelect }: Props) {
       <button
         type="button"
         className="tab"
-        style={{ color: "var(--text-muted)" }}
+        style={{ color: "var(--text-tertiary)" }}
       >
         <ChevronDown size={16} strokeWidth={1.2} />
         More

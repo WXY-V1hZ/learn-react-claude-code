@@ -2,13 +2,13 @@
   --bg-app: #fbfbf9; /* 侧栏底色 */
   --bg-panel: #fcfcfb; /* 主区底色 */
 
-  /* 交互表面：按下比悬停深一档 */
-  --surface-hover: #f0efec; /* 悬停 */
-  --surface-active: #eceae8; /* 按下；分段轨道也用它 */
-  --surface-overlay: rgba(0, 0, 0, 0.05); /* 叠层 */
+  /* 界面 */
+  --surface-primary: rgba(237, 236, 232, 1);
+  --surface-secondary: rgba(237, 236, 232, 0.7);
+  --surface-overlay: rgba(0, 0, 0, 0.05);
 
-  /* 文字：越往下越弱 */
-  --text: #0b0b0b; /* 强调、选中 */
-  --text-normal: #52514e; /* 常规 */
-  --text-muted: #898781; /* 弱化 */
+  /* 文字 */
+  --text: rgba(11, 11, 11, 1);
+  --text-secondary: rgba(11, 11, 11, 0.7);
+  --text-tertiary: rgba(11, 11, 11, 0.5);
 }
