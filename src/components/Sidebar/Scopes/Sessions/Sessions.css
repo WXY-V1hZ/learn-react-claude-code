@@ -1,9 +1,16 @@
+.sessions {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
 /* 行容器：只管底色和圆角 */
 .session {
   display: flex;
   align-items: center;
   height: 30px;
   border-radius: 8px;
+  padding-right: 3px;
 }
 
 .session:hover {
@@ -62,8 +69,8 @@
   flex: none;
   display: none;
   place-items: center;
-  width: 26px;
-  height: 26px;
+  width: 22px;
+  height: 22px;
   border: 0;
   border-radius: 6px;
   background: transparent;
@@ -72,7 +79,7 @@
 }
 
 .session:hover .session-action {
-  display: grid;
+  display: flex;
   color: var(--text-tertiary);
 }
 

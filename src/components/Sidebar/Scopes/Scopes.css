@@ -11,7 +11,7 @@
   align-items: center;
   height: 30px;
   border-radius: 8px;
-  font-size: 16px;
+  font-size: 14px;
 }
 
 /* 行内主按钮：占满剩余宽度，把动作按钮挤到最右 */
@@ -54,8 +54,8 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border: 0;
   border-radius: 6px;
   background: transparent;

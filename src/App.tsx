@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./App.css";
 import Sidebar from "./components/Sidebar/Sidebar";
+import Chat from "./components/Chat/Chat";
 
 const MIN_W = 200;
 const MAX_W = 420;
@@ -25,7 +26,9 @@ export default function App() {
           }}
         />
       </aside>
-      <main className="main"></main>
+      <main className="main">
+        <Chat />
+      </main>
     </div>
   );
 }
