@@ -1,6 +1,7 @@
 :root {
   --bg-app: #fbfbf9; /* 侧栏底色 */
   --bg-panel: #fcfcfb; /* 主区底色 */
+  --divider: #e2e2e1;
 
   /* 界面 */
   --surface-primary: rgba(237, 236, 232, 1);
@@ -11,4 +12,6 @@
   --text-primary: rgba(11, 11, 11, 1);
   --text-secondary: rgba(11, 11, 11, 0.7);
   --text-tertiary: rgba(11, 11, 11, 0.5);
+
+  --anthropic-orange: #d97757;
 }

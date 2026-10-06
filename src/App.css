@@ -7,7 +7,7 @@
 
 .resizable-sidebar {
   position: relative;
-  border-right: 1px solid #e5e5e4;
+  border-right: 1px solid var(--divider);
   min-height: 0;
 }
 

@@ -7,6 +7,7 @@ import ModeSelector from "./ModeSelector/ModeSelector";
 import Tabs, { NewTab, type Tab } from "./Tabs/Tabs";
 import { useState } from "react";
 import Scopes from "./Scopes/Scopes";
+import Account from "./Account/Account";
 
 type Selection =
   | { kind: "tab"; id: Tab }
@@ -38,6 +39,9 @@ export default function Sidebar() {
             setSelection({ kind: "session", scope, title })
           }
         />
+      </div>
+      <div className="sidebar-footer">
+        <Account />
       </div>
     </div>
   );
