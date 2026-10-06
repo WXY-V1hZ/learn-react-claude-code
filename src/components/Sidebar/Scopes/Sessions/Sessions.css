@@ -16,7 +16,7 @@
 }
 
 .session[aria-current="true"] .session-btn {
-  color: var(--text);
+  color: var(--text-primary);
 }
 
 /* 图标槽：圆环 8px、归档 12px，宽度不同；固定槽宽 + 居中，标题左边缘才对齐 */
@@ -59,5 +59,5 @@
 
 .session-action:hover {
   background: var(--surface-overlay);
-  color: var(--text);
+  color: var(--text-primary);
 }

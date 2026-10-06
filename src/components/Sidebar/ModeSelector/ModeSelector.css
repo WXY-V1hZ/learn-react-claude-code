@@ -50,9 +50,9 @@
 }
 
 .mode[aria-pressed="true"] {
-  color: var(--text);
+  color: var(--text-primary);
 }
 
 .mode:hover {
-  color: var(--text);
+  color: var(--text-primary);
 }

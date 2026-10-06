@@ -30,5 +30,5 @@
 
 .tab[aria-pressed="true"] {
   background: var(--surface-primary);
-  color: var(--text);
+  color: var(--text-primary);
 }
