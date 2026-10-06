@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Menu, PanelLeft } from "lucide-react";
 import NavButton from "./NavButton/NavButton";
 import ModeSelector from "./ModeSelector/ModeSelector";
 import Tabs, { NewTab, type Tab } from "./Tabs/Tabs";
-import { useState } from "react";
+import { memo, useState } from "react";
 import Scopes from "./Scopes/Scopes";
 import Account from "./Account/Account";
 
@@ -13,7 +13,9 @@ type Selection =
   | { kind: "tab"; id: Tab }
   | { kind: "session"; scope: string; title: string };
 
-export default function Sidebar() {
+export default memo(Sidebar);
+
+function Sidebar() {
   const [selection, setSelection] = useState<Selection | null>(null);
   const tab = selection?.kind === "tab" ? selection.id : null;
   const session = selection?.kind === "session" ? selection : null;

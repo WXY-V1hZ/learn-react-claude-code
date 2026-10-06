@@ -1,8 +1,11 @@
 import { Asterisk } from "lucide-react";
 import "./Chat.css";
 import Composer from "./Composer/Composer.tsx";
+import { memo } from "react";
 
-export default function Chat() {
+export default memo(Chat);
+
+function Chat() {
   return (
     <div className="chat">
       <header className="chat-header">

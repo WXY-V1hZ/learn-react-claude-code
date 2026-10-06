@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import "./App.css";
 import Sidebar from "./components/Sidebar/Sidebar";
 import Chat from "./components/Chat/Chat";
@@ -8,6 +8,10 @@ const MAX_W = 420;
 
 export default function App() {
   const [width, setWidth] = useState(276);
+
+  const lastRun = useRef(0);
+  const pendingX = useRef(0);
+  const rafId = useRef(0);
 
   return (
     // 列宽来自 state，所以写在内联样式里覆盖 CSS
@@ -19,10 +23,18 @@ export default function App() {
           // 捕获鼠标
           onPointerDown={(e) => e.currentTarget.setPointerCapture(e.pointerId)}
           onPointerMove={(e) => {
-            // 捕获仍在手上 = 正在拖；松手后浏览器自动释放捕获
-            if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-              setWidth(Math.max(MIN_W, Math.min(MAX_W, e.clientX)));
-            }
+            if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
+
+            pendingX.current = Math.max(MIN_W, Math.min(MAX_W, e.clientX));
+
+            const now = performance.now();
+            if (now - lastRun.current < 16.66) return; // 不到 30Hz，直接丢
+
+            lastRun.current = now;
+            cancelAnimationFrame(rafId.current);
+            rafId.current = requestAnimationFrame(() =>
+              setWidth(pendingX.current),
+            );
           }}
         />
       </aside>
