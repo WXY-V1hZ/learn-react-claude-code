@@ -1,8 +1,22 @@
-import { ChevronRight, Plus, Search, SlidersVertical } from "lucide-react";
+import {
+  Archive,
+  ChevronRight,
+  Circle,
+  EllipsisVertical,
+  Plus,
+  Search,
+  SlidersVertical,
+} from "lucide-react";
 import { useState } from "react";
 
 import "./Scopes.css";
-import Sessions, { type SessionData } from "./Sessions/Sessions";
+
+type SessionStatus = "active" | "archived";
+
+type SessionData = {
+  title: string;
+  status: SessionStatus;
+};
 
 type ScopeData = {
   name: string;
@@ -109,46 +123,12 @@ export default function Scopes({ selected, onSelect }: ScopesProps) {
     <div className="scopes">
       {SCOPES.map(({ name, sessions }, index) => (
         <div key={name} className="scope">
-          <div className="scope-header">
-            <button
-              type="button"
-              className="scope-header-btn"
-              onClick={() => toggle(name)}
-              aria-expanded={opens.has(name)}
-            >
-              <span className="scope-header-name">{name}</span>
-              <ChevronRight
-                size={14}
-                strokeWidth={2}
-                className="scope-chevron"
-              />
-            </button>
-            <button
-              type="button"
-              className="scope-header-action"
-              aria-label={`在 ${name} 中新建会话`}
-            >
-              <Plus size={16} strokeWidth={1.5} />
-            </button>
-            {index === 0 && (
-              <>
-                <button
-                  type="button"
-                  className="scope-header-action scope-header-action-other"
-                  aria-label="搜索"
-                >
-                  <Search size={16} strokeWidth={1.5} />
-                </button>
-                <button
-                  type="button"
-                  className="scope-header-action scope-header-action-other"
-                  aria-label="过滤"
-                >
-                  <SlidersVertical size={16} strokeWidth={1.5} />
-                </button>
-              </>
-            )}
-          </div>
+          <ScopeHeader
+            name={name}
+            open={opens.has(name)}
+            onToggle={() => toggle(name)}
+            showActions={index === 0}
+          />
           <div className="scope-sessions" data-open={opens.has(name)}>
             <Sessions
               sessions={sessions}
@@ -156,6 +136,88 @@ export default function Scopes({ selected, onSelect }: ScopesProps) {
               onSelect={(title) => onSelect(name, title)}
             />
           </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+type ScopeHeaderProps = {
+  name: string;
+  open: boolean;
+  onToggle: () => void;
+  showActions: boolean;
+};
+
+function ScopeHeader({ name, open, onToggle, showActions }: ScopeHeaderProps) {
+  return (
+    <div className="scope-header">
+      <button
+        type="button"
+        className="scope-header-btn"
+        onClick={onToggle}
+        aria-expanded={open}
+      >
+        <span className="scope-header-name">{name}</span>
+        <ChevronRight size={14} strokeWidth={2} className="scope-chevron" />
+      </button>
+      <button
+        type="button"
+        className="scope-header-action"
+        aria-label={`在 ${name} 中新建会话`}
+      >
+        <Plus size={16} strokeWidth={1.5} />
+      </button>
+      {showActions && (
+        <>
+          <button
+            type="button"
+            className="scope-header-action scope-header-action-other"
+            aria-label="搜索"
+          >
+            <Search size={16} strokeWidth={1.5} />
+          </button>
+          <button
+            type="button"
+            className="scope-header-action scope-header-action-other"
+            aria-label="过滤"
+          >
+            <SlidersVertical size={16} strokeWidth={1.5} />
+          </button>
+        </>
+      )}
+    </div>
+  );
+}
+
+type SessionsProps = {
+  sessions: SessionData[];
+  selected: string | null;
+  onSelect: (title: string) => void;
+};
+
+function Sessions({ sessions, selected, onSelect }: SessionsProps) {
+  return (
+    <div className="sessions">
+      {sessions.map(({ title, status }) => (
+        <div key={title} className="session" aria-current={selected === title}>
+          <button
+            type="button"
+            className="session-btn"
+            onClick={() => onSelect(title)}
+          >
+            <span className="session-icon">
+              {status === "active" ? (
+                <Circle size={8} strokeWidth={2.5} />
+              ) : (
+                <Archive size={12} strokeWidth={1.5} />
+              )}
+            </span>
+            <span className="session-title">{title}</span>
+          </button>
+          <button type="button" className="session-action" aria-label="更多">
+            <EllipsisVertical size={12} strokeWidth={1.5} />
+          </button>
         </div>
       ))}
     </div>
