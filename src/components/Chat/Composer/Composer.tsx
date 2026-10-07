@@ -4,6 +4,14 @@ import "./Composer.css";
 import { type ChangeEvent, useState } from "react";
 
 export default function Composer() {
+  return (
+    <div className="composer">
+      <ComposerInput />
+    </div>
+  );
+}
+
+function ComposerInput() {
   const [input, setInput] = useState<string>("");
   const handleInput = (e: ChangeEvent<HTMLTextAreaElement>) => {
     setInput(e.target.value);
@@ -13,16 +21,16 @@ export default function Composer() {
   };
 
   return (
-    <div className="composer">
+    <div className="composer-input">
       <textarea
-        className="composer-input"
+        className="composer-text-area scroll-area"
         placeholder="Describe a task or ask a question"
         rows={1}
         onChange={handleInput}
       />
       <button
         type="button"
-        className="composer-send"
+        className="composer-send-btn"
         aria-label="发送"
         data-filled={input.trim() !== ""}
       >

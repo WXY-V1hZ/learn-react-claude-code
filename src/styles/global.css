@@ -21,5 +21,8 @@ body {
 * {
   scrollbar-width: thin;
   scrollbar-color: #adadac transparent;
+}
+
+.scroll-area {
   scrollbar-gutter: stable;
 }

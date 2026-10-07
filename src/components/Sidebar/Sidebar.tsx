@@ -33,7 +33,7 @@ function Sidebar() {
         <ModeSelector />
         <NewTab tab={tab} onSelect={selectTab} />
       </div>
-      <div className="sidebar-content">
+      <div className="sidebar-content scroll-area">
         <Tabs tab={tab} onSelect={selectTab} />
         <Scopes
           selected={session}

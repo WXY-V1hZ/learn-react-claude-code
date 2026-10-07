@@ -1,5 +1,10 @@
 .composer {
   display: flex;
+  flex-direction: column;
+}
+
+.composer-input {
+  display: flex;
   align-items: flex-end;
   gap: 8px;
   padding: 10px 16px 10px 22px;
@@ -9,7 +14,7 @@
   box-shadow: 0 2px 14px rgb(0 0 0 / 0.1);
 }
 
-.composer-input {
+.composer-text-area {
   flex: 1;
   min-width: 0;
   padding: 0;
@@ -25,11 +30,11 @@
   overflow-y: auto;
 }
 
-.composer-input::placeholder {
+.composer-text-area::placeholder {
   color: var(--text-tertiary);
 }
 
-.composer-send {
+.composer-send-btn {
   flex: none;
   display: grid;
   place-items: center;
@@ -41,11 +46,11 @@
   color: var(--text-tertiary);
 }
 
-.composer-send[data-filled="true"] {
+.composer-send-btn[data-filled="true"] {
   color: var(--text-primary);
   cursor: pointer;
 }
 
-.composer-send[data-filled="true"]:hover {
+.composer-send-btn[data-filled="true"]:hover {
   background: var(--surface-secondary);
 }
