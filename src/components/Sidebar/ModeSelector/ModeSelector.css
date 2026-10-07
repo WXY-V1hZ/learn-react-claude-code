@@ -6,6 +6,10 @@
   margin-top: 6px;
   background: var(--surface-primary);
   border-radius: 8px;
+
+  &[data-mode="code"] .slider {
+    transform: translateX(calc(100% + 2px)); /* 移一个滑块宽 + gap */
+  }
 }
 
 /* 滑块 */
@@ -19,10 +23,6 @@
   background: var(--bg-panel);
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
   transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.mode-selector[data-mode="code"] .slider {
-  transform: translateX(calc(100% + 2px)); /* 移一个滑块宽 + gap */
 }
 
 /* 适配减弱动效开关 */
@@ -47,12 +47,12 @@
   color: var(--text-tertiary);
   font-size: 14px;
   cursor: pointer;
-}
 
-.mode[aria-pressed="true"] {
-  color: var(--text-primary);
-}
+  &[aria-pressed="true"] {
+    color: var(--text-primary);
+  }
 
-.mode:hover {
-  color: var(--text-primary);
+  &:hover {
+    color: var(--text-primary);
+  }
 }

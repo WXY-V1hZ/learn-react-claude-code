@@ -28,14 +28,18 @@
   cursor: pointer;
   gap: 3px;
   min-width: 0;
-}
 
-.scope-header-btn:hover {
-  color: var(--text-secondary);
-}
+  &:hover {
+    color: var(--text-secondary);
+  }
 
-.scope-header-btn[aria-expanded="true"] .scope-chevron {
-  transform: rotate(90deg);
+  &[aria-expanded="true"] .scope-chevron {
+    transform: rotate(90deg);
+  }
+
+  .scope-chevron {
+    transition: transform 0.15s ease;
+  }
 }
 
 .scope-header-name {
@@ -43,10 +47,6 @@
   overflow-x: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-}
-
-.scope-chevron {
-  transition: transform 0.15s ease;
 }
 
 /* 右侧动作按钮 */
@@ -61,11 +61,11 @@
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
-}
 
-.scope-header-action:hover {
-  background: var(--surface-primary);
-  color: var(--text-primary);
+  &:hover {
+    background: var(--surface-primary);
+    color: var(--text-primary);
+  }
 }
 
 .scope-header-action-other:hover {
@@ -77,22 +77,20 @@
   display: grid;
   grid-template-rows: 0fr;
   transition: grid-template-rows 0.15s ease;
-}
-
-.scope-sessions[data-open="true"] {
-  grid-template-rows: 1fr;
-}
-
-/* 唯一的子项。被压扁时把溢出裁掉 */
-.scope-sessions .sessions {
   overflow: hidden;
   min-height: 0;
+
+  &[data-open="true"] {
+    grid-template-rows: 1fr;
+  }
 }
 
 .sessions {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  overflow: hidden;
+  min-height: 0;
 }
 
 /* 行容器：只管底色和圆角 */
@@ -102,19 +100,23 @@
   height: 30px;
   border-radius: 8px;
   padding-right: 3px;
-}
 
-.session:hover {
-  background: var(--surface-secondary);
-}
+  &:hover {
+    background: var(--surface-secondary);
 
-/* 写在 :hover 之后，权重相同则后者胜：悬停已选中的那条不会顶掉高亮 */
-.session[aria-current="true"] {
-  background: var(--surface-primary);
-}
+    .session-action {
+      display: flex;
+      color: var(--text-tertiary);
+    }
+  }
 
-.session[aria-current="true"] .session-btn {
-  color: var(--text-primary);
+  &[aria-current="true"] {
+    background: var(--surface-primary);
+
+    .session-btn {
+      color: var(--text-primary);
+    }
+  }
 }
 
 /* 行内主按钮：图标 + 标题，占满剩余宽度 */
@@ -167,14 +169,9 @@
   background: transparent;
   color: transparent;
   cursor: pointer;
-}
 
-.session:hover .session-action {
-  display: flex;
-  color: var(--text-tertiary);
-}
-
-.session-action:hover {
-  background: var(--surface-overlay);
-  color: var(--text-primary);
+  &:hover {
+    background: var(--surface-overlay);
+    color: var(--text-primary);
+  }
 }

@@ -10,10 +10,10 @@
   padding: 4px 14px 4px 6px;
   width: 100%;
   box-sizing: border-box;
-}
 
-.account:hover {
-  background: var(--surface-primary);
+  &:hover {
+    background: var(--surface-primary);
+  }
 }
 
 .account-icon {

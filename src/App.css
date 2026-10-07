@@ -10,7 +10,6 @@
   min-height: 0;
 }
 
-/* 骑在分割线上，左右各 3px，比 1px 的线好抓 */
 .resizer {
   position: absolute;
   top: 0;

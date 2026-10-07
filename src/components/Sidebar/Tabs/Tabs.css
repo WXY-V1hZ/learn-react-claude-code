@@ -16,18 +16,14 @@
   font-size: 14px;
   cursor: pointer;
   background: transparent;
-}
 
-.tab:hover {
-  background: var(--surface-secondary);
-}
+  &:hover {
+    background: var(--surface-secondary);
+    color: var(--text-secondary);
+  }
 
-.tab:hover {
-  background: var(--surface-secondary);
-  color: var(--text-secondary);
-}
-
-.tab[aria-pressed="true"] {
-  background: var(--surface-primary);
-  color: var(--text-primary);
+  &[aria-pressed="true"] {
+    background: var(--surface-primary);
+    color: var(--text-primary);
+  }
 }

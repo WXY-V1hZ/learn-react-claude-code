@@ -28,10 +28,10 @@
   outline: none;
   max-height: calc(30dvh - 22px);
   overflow-y: auto;
-}
 
-.composer-text-area::placeholder {
-  color: var(--text-tertiary);
+  &::placeholder {
+    color: var(--text-tertiary);
+  }
 }
 
 .composer-send-btn {
@@ -44,13 +44,13 @@
   border-radius: 6px;
   background: transparent;
   color: var(--text-tertiary);
-}
 
-.composer-send-btn[data-filled="true"] {
-  color: var(--text-primary);
-  cursor: pointer;
-}
+  &[data-filled="true"] {
+    color: var(--text-primary);
+    cursor: pointer;
 
-.composer-send-btn[data-filled="true"]:hover {
-  background: var(--surface-secondary);
+    &:hover {
+      background: var(--surface-secondary);
+    }
+  }
 }

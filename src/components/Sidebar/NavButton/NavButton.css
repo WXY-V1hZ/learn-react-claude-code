@@ -8,8 +8,8 @@
   border-radius: 6px;
   color: var(--text-primary);
   cursor: pointer;
-}
 
-.nav-btn:hover {
-  background: var(--surface-secondary);
+  &:hover {
+    background: var(--surface-secondary);
+  }
 }
