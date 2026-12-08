@@ -1,0 +1,50 @@
+.icon-button {
+  --icon-opacity: 0.7;
+
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+
+  color: var(--icon-button-color, var(--text-primary));
+  background: transparent;
+  cursor: pointer;
+
+  > svg {
+    opacity: var(--icon-opacity);
+  }
+
+  &:hover:not(:disabled) {
+    --icon-opacity: 1;
+    background: color-mix(in srgb, currentColor 8%, transparent);
+  }
+
+  /* 持续高亮：不同语义，共享外观 */
+  &[aria-pressed="true"],
+  &[aria-expanded="true"],
+  &[aria-selected="true"],
+  &[data-state="open"] {
+    --icon-opacity: 1;
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+
+  /* 正在按下 */
+  &:active:not(:disabled) {
+    --icon-opacity: 1;
+    background: color-mix(in srgb, currentColor 18%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
